@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-kernel-author-v1",
+  "ontologyApiName": "networkAwaiAppKernelAuthor",
+  "ontologySha256": "651400895f2a471245c0409ab20da8f30880af834192aa60e66fb6fcb616db79",
+  "ontologyMetadataSha256": "6ff0a01be0b501da719ba087bdca4caca2b5d0de1ef87bcab72bb1ac4bdb2414",
+  "sdkTreeSha256": "8b2ec18b89023a2c1f481b276b36efedd6da96d7ec51bd07cdc5846373642df6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "91f97245dd5343eca5bba337ba22f6c2958d161505feb0c7de361df5fbee7348"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "67cde00945ccfd527c3660d297f0d4cae43577bbb3e2d71aa752c5f9557922c6"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2a844bfa928fc7ebffe62b9bbe609e969a518ce561eab414dcc07afe94983bfb"
+    },
+    {
+      "path": "sdk/ontology/actions/acceptTranche.ts",
+      "sha256": "2a80a5763f3a9337a25ffa3a388bbe05f9cf522d7d89282eac3b8856c9dfa79f"
+    },
+    {
+      "path": "sdk/ontology/actions/openAuthoringTranche.ts",
+      "sha256": "af92625da802cb6f0d3a0616ab8fde63e69d5c615355935d614b7cb9e5fce7ff"
+    },
+    {
+      "path": "sdk/ontology/actions/recordDisposition.ts",
+      "sha256": "9fbc9c4413caf609a79d89103bcccecfa52a4a39e00e0130d3f8dd135400bf01"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOracle.ts",
+      "sha256": "651cadda15c9821461d27d2f3d9bc2c15494dd36aa57cdb74ed1791b3dd2394e"
+    },
+    {
+      "path": "sdk/ontology/actions/runBuildVerification.ts",
+      "sha256": "8c657f391becf6df2084b5cdbcaf680a6ef6d64c14ad7fd0041f6e56448397ab"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "da0c78eeb83e047ad775264e3eef8bdd8f11642fecb23cdc7ccad305702b7463"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b7e9a94d44c3e3926485bc67c221c6457ddc023a6e0e4ec940440e6722ea9ae6"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildVerification.ts",
+      "sha256": "97f819d7c8043ad74b7d7156c982cb86220e248ac9a8c9a8910333f0e0be0cc7"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterRule.ts",
+      "sha256": "0d01f721cb702ba088f181d6f7dbcc56b4413fe41987e8fcb2389bb7d95e6436"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterTranche.ts",
+      "sha256": "461a5e6bac6d0b55e2e3c9b8333d2d825d2c9835e4127aa9bcbb0a29047cd005"
+    },
+    {
+      "path": "sdk/ontology/objects/DispositionRecord.ts",
+      "sha256": "089ffed9f92b7318c3b1dcaf2d739297eda0fc09ab1a103765c363fa7d879c57"
+    },
+    {
+      "path": "sdk/ontology/objects/KernelComponent.ts",
+      "sha256": "a3663e55ecd87da0fc699d379be41042fb0b99a05068579083e423d14b8df516"
+    },
+    {
+      "path": "sdk/ontology/objects/OracleRecord.ts",
+      "sha256": "70f4dd5558e05c05c520e0a9bc10a4a09c389af0d3fb295e2c414c5b09efdc18"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
