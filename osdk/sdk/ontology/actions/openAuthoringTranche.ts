@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace openAuthoringTranche {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    admissionDigest: {
+      displayName: 'AdmissionDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    closedAt: {
+      displayName: 'ClosedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,10 +53,28 @@ export namespace openAuthoringTranche {
       nullable: false;
       type: 'string';
     };
-    kernelUnitName: {
-      displayName: 'KernelUnitName';
+    isWholeComponent: {
+      displayName: 'IsWholeComponent';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openedAt: {
+      displayName: 'OpenedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     status: {
@@ -47,14 +83,14 @@ export namespace openAuthoringTranche {
       nullable: false;
       type: 'string';
     };
-    statusLabel: {
-      displayName: 'StatusLabel';
+    trancheId: {
+      displayName: 'TrancheId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    trancheId: {
-      displayName: 'TrancheId';
+    trancheTitle: {
+      displayName: 'TrancheTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,9 +110,15 @@ export namespace openAuthoringTranche {
   };
 
   /**
-   * Create a new authoring tranche for a kernel decision-core unit, setting status to pending.
+   * Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.
    */
   export interface Params {
+    readonly admissionDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly closedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -85,13 +127,19 @@ export namespace openAuthoringTranche {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly kernelUnitName: ActionParam.PrimitiveType<'string'>;
+    readonly isWholeComponent?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly openedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
-    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
-
     readonly trancheId: ActionParam.PrimitiveType<'string'>;
+
+    readonly trancheTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +149,7 @@ export namespace openAuthoringTranche {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new authoring tranche for a kernel decision-core unit, setting status to pending.
+     * Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: openAuthoringTranche.Params,
@@ -116,27 +164,33 @@ export namespace openAuthoringTranche {
 }
 
 /**
- * Create a new authoring tranche for a kernel decision-core unit, setting status to pending.
+ * Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [admissionDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [closedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} kernelUnitName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isWholeComponent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} openedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"string">} trancheId
+ * @param {ActionParam.PrimitiveType<"string">} trancheTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface openAuthoringTranche extends ActionDefinition<openAuthoringTranche.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'openAuthoringTranche';
-    description: 'Create a new authoring tranche for a kernel decision-core unit, setting status to pending.';
+    description: 'Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.';
     displayName: 'Open Authoring Tranche';
     modifiedEntities: {
       CharterTranche: {

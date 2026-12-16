@@ -2,7 +2,7 @@
   "actionTypes": {
     "accept-tranche": {
       "apiName": "accept-tranche",
-      "description": "Mark a tranche as accepted after all build verifications and oracle parity checks pass.",
+      "description": "Accepts a completed tranche, verifying that all linked build verifications passed and all kernel components are migrated.",
       "displayName": "Accept Tranche",
       "operations": [
         {
@@ -11,6 +11,33 @@
         }
       ],
       "parameters": {
+        "admissionDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdmissionDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -91,13 +118,40 @@
             }
           }
         },
-        "kernelUnitName": {
+        "isWholeComponent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsWholeComponent",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KernelUnitName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OpenedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -109,21 +163,21 @@
           "required": true,
           "typeClasses": []
         },
-        "statusLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StatusLabel",
-          "required": true,
-          "typeClasses": []
-        },
         "trancheId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "TrancheId",
+          "required": true,
+          "typeClasses": []
+        },
+        "trancheTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrancheTitle",
           "required": true,
           "typeClasses": []
         },
@@ -151,7 +205,7 @@
     },
     "open-authoring-tranche": {
       "apiName": "open-authoring-tranche",
-      "description": "Create a new authoring tranche for a kernel decision-core unit, setting status to pending.",
+      "description": "Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.",
       "displayName": "Open Authoring Tranche",
       "operations": [
         {
@@ -160,6 +214,33 @@
         }
       ],
       "parameters": {
+        "admissionDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AdmissionDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -240,13 +321,40 @@
             }
           }
         },
-        "kernelUnitName": {
+        "isWholeComponent": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsWholeComponent",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KernelUnitName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OpenedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "status": {
@@ -258,21 +366,21 @@
           "required": true,
           "typeClasses": []
         },
-        "statusLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StatusLabel",
-          "required": true,
-          "typeClasses": []
-        },
         "trancheId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "TrancheId",
+          "required": true,
+          "typeClasses": []
+        },
+        "trancheTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrancheTitle",
           "required": true,
           "typeClasses": []
         },
@@ -300,7 +408,7 @@
     },
     "record-disposition": {
       "apiName": "record-disposition",
-      "description": "Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.",
+      "description": "Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.",
       "displayName": "Record Disposition",
       "operations": [
         {
@@ -309,13 +417,13 @@
         }
       ],
       "parameters": {
-        "category": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Category",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentId": {
@@ -342,6 +450,15 @@
           },
           "description": "",
           "displayName": "DispositionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "dispositionType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DispositionType",
           "required": true,
           "typeClasses": []
         },
@@ -425,6 +542,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rationale": {
           "dataType": {
             "type": "string"
@@ -432,6 +558,24 @@
           "description": "",
           "displayName": "Rationale",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ResolvedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -458,7 +602,7 @@
     },
     "register-oracle": {
       "apiName": "register-oracle",
-      "description": "Register an oracle for parity verification, classifying it as acceptance or diagnostic.",
+      "description": "Registers a .cljc oracle file for validating kernel component behavior, specifying the runtime and coverage scope.",
       "displayName": "Register Oracle",
       "operations": [
         {
@@ -467,6 +611,33 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "componentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ComponentId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -547,13 +718,22 @@
             }
           }
         },
-        "isAcceptance": {
+        "isRegistered": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsAcceptance",
+          "displayName": "IsRegistered",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "oracleId": {
@@ -565,21 +745,39 @@
           "required": true,
           "typeClasses": []
         },
-        "oracleType": {
+        "oracleName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OracleType",
+          "displayName": "OracleName",
           "required": true,
           "typeClasses": []
         },
-        "parityScore": {
+        "registeredAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ParityScore",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runtime": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Runtime",
           "required": true,
           "typeClasses": []
         },
@@ -600,15 +798,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "verificationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VerificationId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-oracle",
@@ -616,7 +805,7 @@
     },
     "run-build-verification": {
       "apiName": "run-build-verification",
-      "description": "Execute kotoba check/compile and amu --jvm-free verification for a tranche.",
+      "description": "Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.",
       "displayName": "Run Build Verification",
       "operations": [
         {
@@ -625,6 +814,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -632,6 +830,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -705,30 +912,57 @@
             }
           }
         },
-        "jvmFreePassed": {
+        "isJvmFree": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "JvmFreePassed",
+          "displayName": "IsJvmFree",
           "required": true,
           "typeClasses": []
         },
-        "kotobaCheckPassed": {
+        "isPassed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "KotobaCheckPassed",
+          "displayName": "IsPassed",
           "required": true,
           "typeClasses": []
         },
-        "kotobaCompilePassed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "KotobaCompilePassed",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OutputDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "toolchain": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Toolchain",
           "required": true,
           "typeClasses": []
         },
@@ -784,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-kernel-author under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BuildVerification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -903,20 +1129,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "authoringTranche",
+          "apiName": "verifyingTranche",
           "cardinality": "ONE",
-          "displayName": "authoringTranche",
+          "displayName": "verifyingTranche",
           "foreignKeyPropertyApiName": "trancheId",
-          "linkTypeRid": "ri.CharterTranche.tranche-verified-by.BuildVerification",
+          "linkTypeRid": "ri.CharterTranche.tranche-has-verification.BuildVerification",
           "objectTypeApiName": "CharterTranche",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "oracleRecords",
-          "cardinality": "MANY",
-          "displayName": "oracleRecords",
-          "linkTypeRid": "ri.BuildVerification.verification-uses-oracle.OracleRecord",
-          "objectTypeApiName": "OracleRecord",
           "status": "ACTIVE"
         }
       ],
@@ -924,7 +1142,7 @@
         "aliases": [],
         "apiName": "BuildVerification",
         "datasources": [],
-        "description": "A record of build and acceptance verification for a tranche, covering kotoba and jvm-free toolchain checks.",
+        "description": "A record of a build verification run, capturing JVM-free compliance and kotoba toolchain results.",
         "displayName": "Build Verification",
         "icon": {
           "color": "#2D72D2",
@@ -934,12 +1152,36 @@
         "pluralDisplayName": "",
         "primaryKey": "verificationId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BuildVerification.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.BuildVerification.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.BuildVerification.durationSeconds",
             "status": {
               "type": "active"
             },
@@ -982,36 +1224,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jvmFreePassed": {
+          "isJvmFree": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "JvmFreePassed",
-            "rid": "ri.BuildVerification.jvmFreePassed",
+            "displayName": "IsJvmFree",
+            "rid": "ri.BuildVerification.isJvmFree",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kotobaCheckPassed": {
+          "isPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "KotobaCheckPassed",
-            "rid": "ri.BuildVerification.kotobaCheckPassed",
+            "displayName": "IsPassed",
+            "rid": "ri.BuildVerification.isPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kotobaCompilePassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "KotobaCompilePassed",
-            "rid": "ri.BuildVerification.kotobaCompilePassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BuildVerification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputDigest",
+            "rid": "ri.BuildVerification.outputDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BuildVerification.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolchain": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Toolchain",
+            "rid": "ri.BuildVerification.toolchain",
             "status": {
               "type": "active"
             },
@@ -1088,7 +1366,7 @@
     "CharterRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1097,11 +1375,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedComponents",
-          "cardinality": "MANY",
-          "displayName": "governedComponents",
-          "linkTypeRid": "ri.CharterRule.rule-governs-layer.KernelComponent",
-          "objectTypeApiName": "KernelComponent",
+          "apiName": "enforcingTranche",
+          "cardinality": "ONE",
+          "displayName": "enforcingTranche",
+          "foreignKeyPropertyApiName": "trancheId",
+          "linkTypeRid": "ri.CharterTranche.tranche-enforces-rule.CharterRule",
+          "objectTypeApiName": "CharterTranche",
           "status": "ACTIVE"
         }
       ],
@@ -1109,7 +1388,7 @@
         "aliases": [],
         "apiName": "CharterRule",
         "datasources": [],
-        "description": "A rule defined in the kernel charter governing what may or may not be written in a given layer.",
+        "description": "An individual rule or constraint within the authoring charter, such as the JVM-free build requirement or the no-new-admission-path rule.",
         "displayName": "Charter Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1119,12 +1398,24 @@
         "pluralDisplayName": "",
         "primaryKey": "ruleId",
         "properties": {
-          "appliesToLayer": {
+          "adrReference": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AppliesToLayer",
-            "rid": "ri.CharterRule.appliesToLayer",
+            "displayName": "AdrReference",
+            "rid": "ri.CharterRule.adrReference",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterRule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1191,6 +1482,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ruleId": {
             "dataType": {
               "type": "string"
@@ -1209,6 +1524,30 @@
             },
             "displayName": "RuleText",
             "rid": "ri.CharterRule.ruleText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.CharterRule.severity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trancheId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrancheId",
+            "rid": "ri.CharterRule.trancheId",
             "status": {
               "type": "active"
             },
@@ -1249,7 +1588,7 @@
     "CharterTranche": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1269,8 +1608,34 @@
           "apiName": "buildVerifications",
           "cardinality": "MANY",
           "displayName": "buildVerifications",
-          "linkTypeRid": "ri.CharterTranche.tranche-verified-by.BuildVerification",
+          "linkTypeRid": "ri.CharterTranche.tranche-has-verification.BuildVerification",
           "objectTypeApiName": "BuildVerification",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "charterRules",
+          "cardinality": "MANY",
+          "displayName": "charterRules",
+          "linkTypeRid": "ri.CharterTranche.tranche-enforces-rule.CharterRule",
+          "objectTypeApiName": "CharterRule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kernel-author-charter-to-repository-anchor.CharterTranche",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kernel-author-charter-to-canonical-parent.CharterTranche",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1278,8 +1643,8 @@
         "aliases": [],
         "apiName": "CharterTranche",
         "datasources": [],
-        "description": "A single authoring tranche representing one kernel decision-core unit to be migrated from mechanism to decision layer.",
-        "displayName": "Authoring Tranche",
+        "description": "A single authoring tranche representing one kernel decision-core unit to be migrated from C/asm into .kotoba/.cljk.",
+        "displayName": "Charter Tranche",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1288,6 +1653,42 @@
         "pluralDisplayName": "",
         "primaryKey": "trancheId",
         "properties": {
+          "admissionDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AdmissionDigest",
+            "rid": "ri.CharterTranche.admissionDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterTranche.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.CharterTranche.closedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1336,12 +1737,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kernelUnitName": {
+          "isWholeComponent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsWholeComponent",
+            "rid": "ri.CharterTranche.isWholeComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KernelUnitName",
-            "rid": "ri.CharterTranche.kernelUnitName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterTranche.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.CharterTranche.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterTranche.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1360,24 +1797,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statusLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StatusLabel",
-            "rid": "ri.CharterTranche.statusLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "trancheId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "TrancheId",
             "rid": "ri.CharterTranche.trancheId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "trancheTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrancheTitle",
+            "rid": "ri.CharterTranche.trancheTitle",
             "status": {
               "type": "active"
             },
@@ -1418,7 +1855,7 @@
     "DispositionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1427,9 +1864,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "kernelComponent",
+          "apiName": "subjectComponent",
           "cardinality": "ONE",
-          "displayName": "kernelComponent",
+          "displayName": "subjectComponent",
           "foreignKeyPropertyApiName": "componentId",
           "linkTypeRid": "ri.KernelComponent.component-has-disposition.DispositionRecord",
           "objectTypeApiName": "KernelComponent",
@@ -1440,7 +1877,7 @@
         "aliases": [],
         "apiName": "DispositionRecord",
         "datasources": [],
-        "description": "A formal record of why a kernel component cannot yet be migrated to the decision layer, classified per the charter rules.",
+        "description": "A classification record explaining why a kernel component cannot be migrated, per the authoring procedure step 1.",
         "displayName": "Disposition Record",
         "icon": {
           "color": "#2D72D2",
@@ -1450,12 +1887,12 @@
         "pluralDisplayName": "",
         "primaryKey": "dispositionId",
         "properties": {
-          "category": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Category",
-            "rid": "ri.DispositionRecord.category",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DispositionRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1492,6 +1929,18 @@
             },
             "displayName": "DispositionId",
             "rid": "ri.DispositionRecord.dispositionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dispositionType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DispositionType",
+            "rid": "ri.DispositionRecord.dispositionType",
             "status": {
               "type": "active"
             },
@@ -1546,12 +1995,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DispositionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "rationale": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Rationale",
             "rid": "ri.DispositionRecord.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DispositionRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResolvedAt",
+            "rid": "ri.DispositionRecord.resolvedAt",
             "status": {
               "type": "active"
             },
@@ -1592,7 +2077,7 @@
     "KernelComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1601,9 +2086,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "authoringTranche",
+          "apiName": "containingTranche",
           "cardinality": "ONE",
-          "displayName": "authoringTranche",
+          "displayName": "containingTranche",
           "foreignKeyPropertyApiName": "trancheId",
           "linkTypeRid": "ri.CharterTranche.tranche-contains-component.KernelComponent",
           "objectTypeApiName": "CharterTranche",
@@ -1618,12 +2103,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingRule",
-          "cardinality": "ONE",
-          "displayName": "governingRule",
-          "foreignKeyPropertyApiName": "ruleId",
-          "linkTypeRid": "ri.CharterRule.rule-governs-layer.KernelComponent",
-          "objectTypeApiName": "CharterRule",
+          "apiName": "oracleRecords",
+          "cardinality": "MANY",
+          "displayName": "oracleRecords",
+          "linkTypeRid": "ri.KernelComponent.component-covered-by-oracle.OracleRecord",
+          "objectTypeApiName": "OracleRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1631,7 +2115,7 @@
         "aliases": [],
         "apiName": "KernelComponent",
         "datasources": [],
-        "description": "A kernel component that exists in either the decision layer (Kotoba/CLJK) or the mechanism layer (C/asm), tracked for migration status.",
+        "description": "A kernel component (decision or mechanism layer) tracked in the charter, with its layer classification and migration state.",
         "displayName": "Kernel Component",
         "icon": {
           "color": "#2D72D2",
@@ -1641,12 +2125,36 @@
         "pluralDisplayName": "",
         "primaryKey": "componentId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KernelComponent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "componentId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ComponentId",
             "rid": "ri.KernelComponent.componentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentName",
+            "rid": "ri.KernelComponent.componentName",
             "status": {
               "type": "active"
             },
@@ -1713,6 +2221,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastVerifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.KernelComponent.lastVerifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "layer": {
             "dataType": {
               "type": "string"
@@ -1725,24 +2245,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicSurfaceCount": {
+          "migrationProgress": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "PublicSurfaceCount",
-            "rid": "ri.KernelComponent.publicSurfaceCount",
+            "displayName": "MigrationProgress",
+            "rid": "ri.KernelComponent.migrationProgress",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuleId",
-            "rid": "ri.KernelComponent.ruleId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KernelComponent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KernelComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1807,7 +2339,7 @@
     "OracleRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1816,12 +2348,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "buildVerification",
+          "apiName": "coveringComponent",
           "cardinality": "ONE",
-          "displayName": "buildVerification",
-          "foreignKeyPropertyApiName": "verificationId",
-          "linkTypeRid": "ri.BuildVerification.verification-uses-oracle.OracleRecord",
-          "objectTypeApiName": "BuildVerification",
+          "displayName": "coveringComponent",
+          "foreignKeyPropertyApiName": "componentId",
+          "linkTypeRid": "ri.KernelComponent.component-covered-by-oracle.OracleRecord",
+          "objectTypeApiName": "KernelComponent",
           "status": "ACTIVE"
         }
       ],
@@ -1829,7 +2361,7 @@
         "aliases": [],
         "apiName": "OracleRecord",
         "datasources": [],
-        "description": "An oracle used to verify parity between decision-layer and mechanism-layer implementations.",
+        "description": "An oracle registration for validating kernel component behavior via .cljc oracle files using nbb/CLJS/nati runtimes.",
         "displayName": "Oracle Record",
         "icon": {
           "color": "#2D72D2",
@@ -1839,6 +2371,42 @@
         "pluralDisplayName": "",
         "primaryKey": "oracleId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OracleRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "componentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ComponentId",
+            "rid": "ri.OracleRecord.componentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.OracleRecord.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1887,12 +2455,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAcceptance": {
+          "isRegistered": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAcceptance",
-            "rid": "ri.OracleRecord.isAcceptance",
+            "displayName": "IsRegistered",
+            "rid": "ri.OracleRecord.isRegistered",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OracleRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1911,24 +2491,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "oracleType": {
+          "oracleName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OracleType",
-            "rid": "ri.OracleRecord.oracleType",
+            "displayName": "OracleName",
+            "rid": "ri.OracleRecord.oracleName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "parityScore": {
+          "registeredAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "ParityScore",
-            "rid": "ri.OracleRecord.parityScore",
+            "displayName": "RegisteredAt",
+            "rid": "ri.OracleRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OracleRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runtime": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Runtime",
+            "rid": "ri.OracleRecord.runtime",
             "status": {
               "type": "active"
             },
@@ -1958,18 +2562,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "verificationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VerificationId",
-            "rid": "ri.OracleRecord.verificationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.OracleRecord",
@@ -1977,54 +2569,176 @@
         "titleProperty": "oracleId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kernelAuthorCharterGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kernelAuthorCharterGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kernel-author-charter-to-repository-anchor.CharterTranche",
+          "objectTypeApiName": "CharterTranche",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kernelAuthorCharterDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kernelAuthorCharterDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kernel-author-charter-to-canonical-parent.CharterTranche",
+          "objectTypeApiName": "CharterTranche",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppKernelAuthor",
-    "description": "Ontology for the app-kernel-author charter that governs the boundary between decision logic (Kotoba/CLJK) and decision-free mechanism (C/asm), tracking authoring tranches, dispositions, and build-acce",
-    "displayName": "Kernel Charter Authoring Ontology",
+    "description": "Ontology governing the authoring charter for the aiueos kernel decision-core, tracking charter tranches, kernel components, build verifications, oracle records, and disposition classifications.",
+    "displayName": "Kernel Authoring Charter",
     "rid": "ri.ontology.main.ontology.network-awai-app-kernel-author-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

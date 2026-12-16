@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.kernelcharterauthoring.ontology
+(ontology network.awai.kernelauthorcharter.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-kernel-author")
-  (:iri-base "https://itonami.cloud/ns/kernel-charter-authoring#")
+  (:iri-base "https://itonami.cloud/ns/kernel-author-charter#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kernel-charter-authoring/CharterTranche
+  (class :kernel-author-charter/CharterTranche
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/trancheId)
-    (:required [:kernel-charter-authoring/trancheId :kernel-charter-authoring/kernelUnitName :kernel-charter-authoring/status :kernel-charter-authoring/statusLabel])
-    (:invariant "No admission or validation path may exist in the mechanism layer; all decision logic must reside in Kotoba or CLJK.")
-    (:meaning "Enforces the separation between decision logic (Kotoba/CLJK) and decision-free mechanism (C/asm) as defined in ADR-2607241100 D6."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/trancheId)
+    (:required [:kernel-author-charter/trancheId :kernel-author-charter/trancheTitle :kernel-author-charter/status :kernel-author-charter/openedAt :kernel-author-charter/closedAt :kernel-author-charter/isWholeComponent :kernel-author-charter/admissionDigest])
+    (:invariant "A tranche cannot be accepted unless all linked BuildVerifications have isPassed=true and all linked KernelComponents have isMigrated=true.")
+    (:meaning "Governs the state machine of a charter tranche from open through verification to acceptance or rejection."))
 
-  (class :kernel-charter-authoring/DispositionRecord
+  (class :kernel-author-charter/KernelComponent
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/dispositionId)
-    (:required [:kernel-charter-authoring/dispositionId :kernel-charter-authoring/category :kernel-charter-authoring/rationale :kernel-charter-authoring/isResolved :kernel-charter-authoring/componentId])
-    (:invariant "A component is not considered migrated unless its entire public surface plus transitive closure has been moved to the decision layer.")
-    (:meaning "Ensures that kernel components are migrated as whole units with full public surface and transitive closure, not as partial shadows."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/componentId)
+    (:required [:kernel-author-charter/componentId :kernel-author-charter/componentName :kernel-author-charter/layer :kernel-author-charter/sourceLanguage :kernel-author-charter/isMigrated :kernel-author-charter/migrationProgress :kernel-author-charter/lastVerifiedAt :kernel-author-charter/trancheId])
+    (:invariant "Every BuildVerification associated with a tranche must have isJvmFree=true; any record with isJvmFree=false invalidates the tranche.")
+    (:meaning "Ensures that no build verification record permits JVM usage, per the build/acceptance layer rule."))
 
-  (class :kernel-charter-authoring/KernelComponent
+  (class :kernel-author-charter/CharterRule
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/componentId)
-    (:required [:kernel-charter-authoring/componentId :kernel-charter-authoring/layer :kernel-charter-authoring/sourceLanguage :kernel-charter-authoring/publicSurfaceCount :kernel-charter-authoring/isMigrated :kernel-charter-authoring/trancheId :kernel-charter-authoring/ruleId])
-    (:invariant "All build verification must pass under --jvm-free; any JVM invocation is denied and traced.")
-    (:meaning "Guarantees that build and acceptance tooling never falls back to JVM, blocking any JVM usage entirely."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/ruleId)
+    (:required [:kernel-author-charter/ruleId :kernel-author-charter/ruleText :kernel-author-charter/adrReference :kernel-author-charter/isEnforced :kernel-author-charter/severity :kernel-author-charter/trancheId])
+    (:invariant "A KernelComponent linked to a tranche with isWholeComponent=false must have migrationProgress < 1.0 and cannot be marked isMigrated=true.")
+    (:meaning "Enforces the Q9 whole-component migration rule — scalar shadows are not evidence of migration."))
 
-  (class :kernel-charter-authoring/BuildVerification
+  (class :kernel-author-charter/BuildVerification
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/verificationId)
-    (:required [:kernel-charter-authoring/verificationId :kernel-charter-authoring/kotobaCheckPassed :kernel-charter-authoring/kotobaCompilePassed :kernel-charter-authoring/jvmFreePassed :kernel-charter-authoring/verifiedAt :kernel-charter-authoring/trancheId])
-    (:invariant "No component may remain in a 'cannot migrate' state without a disposition record specifying permanent-safety, backend-unmet, or slice-bounda")
-    (:meaning "Requires that every non-migratable component has a formal disposition with a stated reason, preventing unclassified blockers."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/verificationId)
+    (:required [:kernel-author-charter/verificationId :kernel-author-charter/toolchain :kernel-author-charter/isJvmFree :kernel-author-charter/isPassed :kernel-author-charter/durationSeconds :kernel-author-charter/verifiedAt :kernel-author-charter/outputDigest :kernel-author-charter/trancheId])
+    (:invariant "Every KernelComponent with isMigrated=false must have at least one linked DispositionRecord with a non-empty dispositionType.")
+    (:meaning "Guarantees that every non-migratable kernel component has a recorded disposition with a valid classification."))
 
-  (class :kernel-charter-authoring/OracleRecord
+  (class :kernel-author-charter/OracleRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/oracleId)
-    (:required [:kernel-charter-authoring/oracleId :kernel-charter-authoring/oracleType :kernel-charter-authoring/isAcceptance :kernel-charter-authoring/parityScore :kernel-charter-authoring/verificationId])
-    (:invariant "A tranche cannot be accepted unless at least one non-JVM oracle demonstrates parity.")
-    (:meaning "Ensures that decision-layer implementations are verified against oracles using nbb/CLJS/native/Wasm or golden vectors, with JVM oracles trea"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/oracleId)
+    (:required [:kernel-author-charter/oracleId :kernel-author-charter/oracleName :kernel-author-charter/runtime :kernel-author-charter/isRegistered :kernel-author-charter/registeredAt :kernel-author-charter/coverageRatio :kernel-author-charter/componentId])
+    (:invariant "Every KernelComponent with layer='decision' must be covered by at least one OracleRecord with coverageRatio > 0.0.")
+    (:meaning "Binds oracle records to kernel components to ensure behavioral validation coverage."))
 
-  (class :kernel-charter-authoring/CharterRule
+  (class :kernel-author-charter/DispositionRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kernel-charter-authoring/DomainGovernedArtifact])
-    (:primary-key :kernel-charter-authoring/ruleId)
-    (:required [:kernel-charter-authoring/ruleId :kernel-charter-authoring/ruleText :kernel-charter-authoring/appliesToLayer :kernel-charter-authoring/isEnforced])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kernel-author-charter/dispositionId)
+    (:required [:kernel-author-charter/dispositionId :kernel-author-charter/dispositionType :kernel-author-charter/rationale :kernel-author-charter/isResolved :kernel-author-charter/resolvedAt :kernel-author-charter/componentId])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A rule defined in the kernel charter governing what may or may not be written in a given layer."))
+    (:meaning "A classification record explaining why a kernel component cannot be migrated, per the authoring procedure step 1."))
 
-  (relation :kernel-charter-authoring/trancheContainsComponent
-    (:from :kernel-charter-authoring/CharterTranche)
-    (:to :kernel-charter-authoring/KernelComponent)
-    (:foreign-key :kernel-charter-authoring/trancheId))
+  (relation :kernel-author-charter/trancheContainsComponent
+    (:from :kernel-author-charter/CharterTranche)
+    (:to :kernel-author-charter/KernelComponent)
+    (:foreign-key :kernel-author-charter/trancheId))
 
-  (relation :kernel-charter-authoring/componentHasDisposition
-    (:from :kernel-charter-authoring/KernelComponent)
-    (:to :kernel-charter-authoring/DispositionRecord)
-    (:foreign-key :kernel-charter-authoring/componentId))
+  (relation :kernel-author-charter/trancheHasVerification
+    (:from :kernel-author-charter/CharterTranche)
+    (:to :kernel-author-charter/BuildVerification)
+    (:foreign-key :kernel-author-charter/trancheId))
 
-  (relation :kernel-charter-authoring/trancheVerifiedBy
-    (:from :kernel-charter-authoring/CharterTranche)
-    (:to :kernel-charter-authoring/BuildVerification)
-    (:foreign-key :kernel-charter-authoring/trancheId))
+  (relation :kernel-author-charter/componentHasDisposition
+    (:from :kernel-author-charter/KernelComponent)
+    (:to :kernel-author-charter/DispositionRecord)
+    (:foreign-key :kernel-author-charter/componentId))
 
-  (relation :kernel-charter-authoring/verificationUsesOracle
-    (:from :kernel-charter-authoring/BuildVerification)
-    (:to :kernel-charter-authoring/OracleRecord)
-    (:foreign-key :kernel-charter-authoring/verificationId))
+  (relation :kernel-author-charter/componentCoveredByOracle
+    (:from :kernel-author-charter/KernelComponent)
+    (:to :kernel-author-charter/OracleRecord)
+    (:foreign-key :kernel-author-charter/componentId))
 
-  (relation :kernel-charter-authoring/ruleGovernsLayer
-    (:from :kernel-charter-authoring/CharterRule)
-    (:to :kernel-charter-authoring/KernelComponent)
-    (:foreign-key :kernel-charter-authoring/ruleId))
+  (relation :kernel-author-charter/trancheEnforcesRule
+    (:from :kernel-author-charter/CharterTranche)
+    (:to :kernel-author-charter/CharterRule)
+    (:foreign-key :kernel-author-charter/trancheId))
 
-  (action :kernel-charter-authoring/open-authoring-tranche
-    (:target :kernel-charter-authoring/CharterTranche)
+  (cross-relation :kernel-author-charter/kernelAuthorCharterToRepositoryAnchor
+    (:from :kernel-author-charter/CharterTranche)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kernel-author-charter/repositoryAnchorId))
+
+  (cross-relation :kernel-author-charter/kernelAuthorCharterToCanonicalParent
+    (:from :kernel-author-charter/CharterTranche)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kernel-author-charter/canonicalTargetId))
+
+  (action :kernel-author-charter/open-authoring-tranche
+    (:target :kernel-author-charter/CharterTranche)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new authoring tranche for a kernel decision-core unit, setting status to pending."))
+    (:meaning "Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp."))
 
-  (action :kernel-charter-authoring/record-disposition
-    (:target :kernel-charter-authoring/DispositionRecord)
+  (action :kernel-author-charter/record-disposition
+    (:target :kernel-author-charter/DispositionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer."))
+    (:meaning "Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale."))
 
-  (action :kernel-charter-authoring/run-build-verification
-    (:target :kernel-charter-authoring/BuildVerification)
+  (action :kernel-author-charter/register-oracle
+    (:target :kernel-author-charter/OracleRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute kotoba check/compile and amu --jvm-free verification for a tranche."))
+    (:meaning "Registers a .cljc oracle file for validating kernel component behavior, specifying the runtime and coverage scope."))
 
-  (action :kernel-charter-authoring/register-oracle
-    (:target :kernel-charter-authoring/OracleRecord)
+  (action :kernel-author-charter/run-build-verification
+    (:target :kernel-author-charter/BuildVerification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register an oracle for parity verification, classifying it as acceptance or diagnostic."))
+    (:meaning "Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result."))
 
-  (action :kernel-charter-authoring/accept-tranche
-    (:target :kernel-charter-authoring/CharterTranche)
+  (action :kernel-author-charter/accept-tranche
+    (:target :kernel-author-charter/CharterTranche)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a tranche as accepted after all build verifications and oracle parity checks pass."))
+    (:meaning "Accepts a completed tranche, verifying that all linked build verifications passed and all kernel components are migrated."))
 
 )
