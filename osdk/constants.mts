@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "network-awai/app-kernel-author" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-app-kernel-author-v1" as const;
-export const ONTOLOGY_NAMESPACE = "network.awai.kernelcharterauthoring" as const;
+export const ONTOLOGY_NAMESPACE = "network.awai.kernelauthorcharter" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiAppKernelAuthor" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Kernel Charter Authoring Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the app-kernel-author charter that governs the boundary between decision logic (Kotoba/CLJK) and decision-free mechanism (C/asm), tracking authoring tranches, dispositions, and build-acce" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/kernel-charter-authoring-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Kernel Authoring Charter" as const;
+export const ONTOLOGY_SUMMARY = "Ontology governing the authoring charter for the aiueos kernel decision-core, tracking charter tranches, kernel components, build verifications, oracle records, and disposition classifications." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "kernelAuthorCharterToRepositoryAnchor",
+    "fromObject": "CharterTranche",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "kernelAuthorCharterToCanonicalParent",
+    "fromObject": "CharterTranche",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 2 as const;
+export const SDK_PACKAGE_NAME = "@itonami/kernel-author-charter-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -18,11 +40,11 @@ export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
   "CharterTranche": "trancheId",
-  "DispositionRecord": "dispositionId",
   "KernelComponent": "componentId",
+  "CharterRule": "ruleId",
   "BuildVerification": "verificationId",
   "OracleRecord": "oracleId",
-  "CharterRule": "ruleId"
+  "DispositionRecord": "dispositionId"
 } as const;
 export const ACTION_BINDINGS = {
   "open-authoring-tranche": {
@@ -33,13 +55,13 @@ export const ACTION_BINDINGS = {
     "objectType": "DispositionRecord",
     "primaryKey": "dispositionId"
   },
-  "run-build-verification": {
-    "objectType": "BuildVerification",
-    "primaryKey": "verificationId"
-  },
   "register-oracle": {
     "objectType": "OracleRecord",
     "primaryKey": "oracleId"
+  },
+  "run-build-verification": {
+    "objectType": "BuildVerification",
+    "primaryKey": "verificationId"
   },
   "accept-tranche": {
     "objectType": "CharterTranche",

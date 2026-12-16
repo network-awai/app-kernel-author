@@ -15,7 +15,9 @@ export {
   CharterRule,
   CharterTranche,
   DispositionRecord,
+  RepositoryAnchor,
   KernelComponent,
+  SekaiShushuDomain,
   OracleRecord,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

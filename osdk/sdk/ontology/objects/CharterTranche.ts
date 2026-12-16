@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KernelComponent } from './KernelComponent.js';
 import type { BuildVerification } from './BuildVerification.js';
+import type { CharterRule } from './CharterRule.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,23 +21,50 @@ import type {
 
 export namespace CharterTranche {
   export type PropertyKeys =
+    | 'admissionDigest'
+    | 'canonicalTargetId'
+    | 'closedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'kernelUnitName'
+    | 'isWholeComponent'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'repositoryAnchorId'
     | 'status'
-    | 'statusLabel'
     | 'trancheId'
+    | 'trancheTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly buildVerifications: BuildVerification.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly charterRules: CharterRule.ObjectSet;
     readonly kernelComponents: KernelComponent.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AdmissionDigest'
+     */
+    readonly admissionDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClosedAt'
+     */
+    readonly closedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +92,27 @@ export namespace CharterTranche {
     /**
      *   property status: active
      *
-     *   display name: 'KernelUnitName'
+     *   display name: 'IsWholeComponent'
      */
-    readonly kernelUnitName: $PropType['string'] | undefined;
+    readonly isWholeComponent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +122,15 @@ export namespace CharterTranche {
     /**
      *   property status: active
      *
-     *   display name: 'StatusLabel'
-     */
-    readonly statusLabel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'TrancheId'
      */
     readonly trancheId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrancheTitle'
+     */
+    readonly trancheTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,8 +173,8 @@ export interface CharterTranche extends $ObjectTypeDefinition {
     strictProps: CharterTranche.StrictProps;
     requiredProps: 'trancheId';
     apiName: 'CharterTranche';
-    description: 'A single authoring tranche representing one kernel decision-core unit to be migrated from mechanism to decision layer.';
-    displayName: 'Authoring Tranche';
+    description: 'A single authoring tranche representing one kernel decision-core unit to be migrated from C/asm into .kotoba/.cljk.';
+    displayName: 'Charter Tranche';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -134,19 +182,40 @@ export interface CharterTranche extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       buildVerifications: $ObjectMetadata.Link<BuildVerification, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      charterRules: $ObjectMetadata.Link<CharterRule, true>;
       kernelComponents: $ObjectMetadata.Link<KernelComponent, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'trancheId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AdmissionDigest'
+       */
+      admissionDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClosedAt'
+       */
+      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +243,27 @@ export interface CharterTranche extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KernelUnitName'
+       *   display name: 'IsWholeComponent'
        */
-      kernelUnitName: $PropertyDef<'string', 'nullable', 'single'>;
+      isWholeComponent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +273,15 @@ export interface CharterTranche extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StatusLabel'
-       */
-      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'TrancheId'
        */
       trancheId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrancheTitle'
+       */
+      trancheTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

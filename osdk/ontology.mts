@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,95 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-kernel-author under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objCharterTranche = defineObject({
   apiName: "CharterTranche",
-  displayName: "Authoring Tranche",
-  pluralDisplayName: "Authoring Tranches",
-  description: "A single authoring tranche representing one kernel decision-core unit to be migrated from mechanism to decision layer.",
+  displayName: "Charter Tranche",
+  pluralDisplayName: "Charter Tranches",
+  description: "A single authoring tranche representing one kernel decision-core unit to be migrated from C/asm into .kotoba/.cljk.",
   primaryKeyPropertyApiName: "trancheId",
   titlePropertyApiName: "trancheId",
   implementsInterfaces: interfaceMapping,
   properties: {
     trancheId: str(),
-    kernelUnitName: str(),
+    trancheTitle: str(),
     status: str(),
-    statusLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDispositionRecord = defineObject({
-  apiName: "DispositionRecord",
-  displayName: "Disposition Record",
-  pluralDisplayName: "Disposition Records",
-  description: "A formal record of why a kernel component cannot yet be migrated to the decision layer, classified per the charter rules.",
-  primaryKeyPropertyApiName: "dispositionId",
-  titlePropertyApiName: "dispositionId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    dispositionId: str(),
-    category: str(),
-    rationale: str(),
-    isResolved: bool(),
-    componentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    openedAt: ts(),
+    closedAt: ts(),
+    isWholeComponent: bool(),
+    admissionDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -129,69 +156,26 @@ export const objKernelComponent = defineObject({
   apiName: "KernelComponent",
   displayName: "Kernel Component",
   pluralDisplayName: "Kernel Components",
-  description: "A kernel component that exists in either the decision layer (Kotoba/CLJK) or the mechanism layer (C/asm), tracked for migration status.",
+  description: "A kernel component (decision or mechanism layer) tracked in the charter, with its layer classification and migration state.",
   primaryKeyPropertyApiName: "componentId",
   titlePropertyApiName: "componentId",
   implementsInterfaces: interfaceMapping,
   properties: {
     componentId: str(),
+    componentName: str(),
     layer: str(),
     sourceLanguage: str(),
-    publicSurfaceCount: int(),
     isMigrated: bool(),
+    migrationProgress: dbl(),
+    lastVerifiedAt: ts(),
     trancheId: str(),
-    ruleId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBuildVerification = defineObject({
-  apiName: "BuildVerification",
-  displayName: "Build Verification",
-  pluralDisplayName: "Build Verifications",
-  description: "A record of build and acceptance verification for a tranche, covering kotoba and jvm-free toolchain checks.",
-  primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "verificationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    verificationId: str(),
-    kotobaCheckPassed: bool(),
-    kotobaCompilePassed: bool(),
-    jvmFreePassed: bool(),
-    verifiedAt: ts(),
-    trancheId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objOracleRecord = defineObject({
-  apiName: "OracleRecord",
-  displayName: "Oracle Record",
-  pluralDisplayName: "Oracle Records",
-  description: "An oracle used to verify parity between decision-layer and mechanism-layer implementations.",
-  primaryKeyPropertyApiName: "oracleId",
-  titlePropertyApiName: "oracleId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    oracleId: str(),
-    oracleType: str(),
-    isAcceptance: bool(),
-    parityScore: dbl(),
-    verificationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,19 +185,108 @@ export const objCharterRule = defineObject({
   apiName: "CharterRule",
   displayName: "Charter Rule",
   pluralDisplayName: "Charter Rules",
-  description: "A rule defined in the kernel charter governing what may or may not be written in a given layer.",
+  description: "An individual rule or constraint within the authoring charter, such as the JVM-free build requirement or the no-new-admission-path rule.",
   primaryKeyPropertyApiName: "ruleId",
   titlePropertyApiName: "ruleId",
   implementsInterfaces: interfaceMapping,
   properties: {
     ruleId: str(),
     ruleText: str(),
-    appliesToLayer: str(),
+    adrReference: str(),
     isEnforced: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severity: str(),
+    trancheId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBuildVerification = defineObject({
+  apiName: "BuildVerification",
+  displayName: "Build Verification",
+  pluralDisplayName: "Build Verifications",
+  description: "A record of a build verification run, capturing JVM-free compliance and kotoba toolchain results.",
+  primaryKeyPropertyApiName: "verificationId",
+  titlePropertyApiName: "verificationId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    verificationId: str(),
+    toolchain: str(),
+    isJvmFree: bool(),
+    isPassed: bool(),
+    durationSeconds: dbl(),
+    verifiedAt: ts(),
+    outputDigest: str(),
+    trancheId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOracleRecord = defineObject({
+  apiName: "OracleRecord",
+  displayName: "Oracle Record",
+  pluralDisplayName: "Oracle Records",
+  description: "An oracle registration for validating kernel component behavior via .cljc oracle files using nbb/CLJS/nati runtimes.",
+  primaryKeyPropertyApiName: "oracleId",
+  titlePropertyApiName: "oracleId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    oracleId: str(),
+    oracleName: str(),
+    runtime: str(),
+    isRegistered: bool(),
+    registeredAt: ts(),
+    coverageRatio: dbl(),
+    componentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDispositionRecord = defineObject({
+  apiName: "DispositionRecord",
+  displayName: "Disposition Record",
+  pluralDisplayName: "Disposition Records",
+  description: "A classification record explaining why a kernel component cannot be migrated, per the authoring procedure step 1.",
+  primaryKeyPropertyApiName: "dispositionId",
+  titlePropertyApiName: "dispositionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    dispositionId: str(),
+    dispositionType: str(),
+    rationale: str(),
+    isResolved: bool(),
+    resolvedAt: ts(),
+    componentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -233,9 +306,32 @@ export const linkTrancheContainsComponent = defineLink({
   toMany: {
     object: objKernelComponent,
     metadata: {
-      apiName: "authoringTranche",
-      displayName: "authoringTranche",
-      pluralDisplayName: "authoringTranche",
+      apiName: "containingTranche",
+      displayName: "containingTranche",
+      pluralDisplayName: "containingTranche",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "trancheId",
+});
+
+export const linkTrancheHasVerification = defineLink({
+  apiName: "trancheHasVerification",
+  one: {
+    object: objCharterTranche,
+    metadata: {
+      apiName: "buildVerifications",
+      displayName: "buildVerifications",
+      pluralDisplayName: "buildVerifications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBuildVerification,
+    metadata: {
+      apiName: "verifyingTranche",
+      displayName: "verifyingTranche",
+      pluralDisplayName: "verifyingTranche",
       visibility: "NORMAL",
     },
   },
@@ -256,42 +352,19 @@ export const linkComponentHasDisposition = defineLink({
   toMany: {
     object: objDispositionRecord,
     metadata: {
-      apiName: "kernelComponent",
-      displayName: "kernelComponent",
-      pluralDisplayName: "kernelComponent",
+      apiName: "subjectComponent",
+      displayName: "subjectComponent",
+      pluralDisplayName: "subjectComponent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "componentId",
 });
 
-export const linkTrancheVerifiedBy = defineLink({
-  apiName: "trancheVerifiedBy",
+export const linkComponentCoveredByOracle = defineLink({
+  apiName: "componentCoveredByOracle",
   one: {
-    object: objCharterTranche,
-    metadata: {
-      apiName: "buildVerifications",
-      displayName: "buildVerifications",
-      pluralDisplayName: "buildVerifications",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBuildVerification,
-    metadata: {
-      apiName: "authoringTranche",
-      displayName: "authoringTranche",
-      pluralDisplayName: "authoringTranche",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "trancheId",
-});
-
-export const linkVerificationUsesOracle = defineLink({
-  apiName: "verificationUsesOracle",
-  one: {
-    object: objBuildVerification,
+    object: objKernelComponent,
     metadata: {
       apiName: "oracleRecords",
       displayName: "oracleRecords",
@@ -302,49 +375,95 @@ export const linkVerificationUsesOracle = defineLink({
   toMany: {
     object: objOracleRecord,
     metadata: {
-      apiName: "buildVerification",
-      displayName: "buildVerification",
-      pluralDisplayName: "buildVerification",
+      apiName: "coveringComponent",
+      displayName: "coveringComponent",
+      pluralDisplayName: "coveringComponent",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "verificationId",
+  manyForeignKeyProperty: "componentId",
 });
 
-export const linkRuleGovernsLayer = defineLink({
-  apiName: "ruleGovernsLayer",
+export const linkTrancheEnforcesRule = defineLink({
+  apiName: "trancheEnforcesRule",
   one: {
-    object: objCharterRule,
+    object: objCharterTranche,
     metadata: {
-      apiName: "governedComponents",
-      displayName: "governedComponents",
-      pluralDisplayName: "governedComponents",
+      apiName: "charterRules",
+      displayName: "charterRules",
+      pluralDisplayName: "charterRules",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKernelComponent,
+    object: objCharterRule,
     metadata: {
-      apiName: "governingRule",
-      displayName: "governingRule",
-      pluralDisplayName: "governingRule",
+      apiName: "enforcingTranche",
+      displayName: "enforcingTranche",
+      pluralDisplayName: "enforcingTranche",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "ruleId",
+  manyForeignKeyProperty: "trancheId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kernelAuthorCharterToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kernelAuthorCharterGovernedRecords",
+      displayName: "kernelAuthorCharterGovernedRecords",
+      pluralDisplayName: "kernelAuthorCharterGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCharterTranche,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kernelAuthorCharterToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kernelAuthorCharterDomainItems",
+      displayName: "kernelAuthorCharterDomainItems",
+      pluralDisplayName: "kernelAuthorCharterDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCharterTranche,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionOpenAuthoringTranche = defineCreateObjectAction({
   objectType: objCharterTranche,
   apiName: "open-authoring-tranche",
   displayName: "Open Authoring Tranche",
-  description: "Create a new authoring tranche for a kernel decision-core unit, setting status to pending.",
+  description: "Opens a new authoring tranche for a kernel decision-core unit, setting status to open and recording the openedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     trancheId: reqStr(),
-    kernelUnitName: reqStr(),
+    trancheTitle: reqStr(),
     status: reqStr(),
-    statusLabel: reqStr(),
+    openedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,32 +476,13 @@ export const actionRecordDisposition = defineCreateObjectAction({
   objectType: objDispositionRecord,
   apiName: "record-disposition",
   displayName: "Record Disposition",
-  description: "Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.",
+  description: "Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.",
   status: "active",
   parameterConfiguration: {
     dispositionId: reqStr(),
-    category: reqStr(),
+    dispositionType: reqStr(),
     rationale: reqStr(),
     isResolved: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRunBuildVerification = defineCreateObjectAction({
-  objectType: objBuildVerification,
-  apiName: "run-build-verification",
-  displayName: "Run Build Verification",
-  description: "Execute kotoba check/compile and amu --jvm-free verification for a tranche.",
-  status: "active",
-  parameterConfiguration: {
-    verificationId: reqStr(),
-    kotobaCheckPassed: reqBool(),
-    kotobaCompilePassed: reqBool(),
-    jvmFreePassed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,13 +495,32 @@ export const actionRegisterOracle = defineCreateObjectAction({
   objectType: objOracleRecord,
   apiName: "register-oracle",
   displayName: "Register Oracle",
-  description: "Register an oracle for parity verification, classifying it as acceptance or diagnostic.",
+  description: "Registers a .cljc oracle file for validating kernel component behavior, specifying the runtime and coverage scope.",
   status: "active",
   parameterConfiguration: {
     oracleId: reqStr(),
-    oracleType: reqStr(),
-    isAcceptance: reqBool(),
-    parityScore: reqDbl(),
+    oracleName: reqStr(),
+    runtime: reqStr(),
+    isRegistered: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRunBuildVerification = defineCreateObjectAction({
+  objectType: objBuildVerification,
+  apiName: "run-build-verification",
+  displayName: "Run Build Verification",
+  description: "Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.",
+  status: "active",
+  parameterConfiguration: {
+    verificationId: reqStr(),
+    toolchain: reqStr(),
+    isJvmFree: reqBool(),
+    isPassed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +533,13 @@ export const actionAcceptTranche = defineCreateObjectAction({
   objectType: objCharterTranche,
   apiName: "accept-tranche",
   displayName: "Accept Tranche",
-  description: "Mark a tranche as accepted after all build verifications and oracle parity checks pass.",
+  description: "Accepts a completed tranche, verifying that all linked build verifications passed and all kernel components are migrated.",
   status: "active",
   parameterConfiguration: {
     trancheId: reqStr(),
-    kernelUnitName: reqStr(),
+    trancheTitle: reqStr(),
     status: reqStr(),
-    statusLabel: reqStr(),
+    openedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

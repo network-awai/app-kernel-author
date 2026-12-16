@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CharterTranche } from './CharterTranche.js';
-import type { OracleRecord } from './OracleRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,13 +17,18 @@ import type {
 
 export namespace BuildVerification {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'durationSeconds'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jvmFreePassed'
-    | 'kotobaCheckPassed'
-    | 'kotobaCompilePassed'
+    | 'isJvmFree'
+    | 'isPassed'
+    | 'ontologyVerificationState'
+    | 'outputDigest'
+    | 'repositoryAnchorId'
+    | 'toolchain'
     | 'trancheId'
     | 'updatedAt'
     | 'validationDigest'
@@ -32,17 +36,28 @@ export namespace BuildVerification {
     | 'verifiedAt';
 
   export interface Links {
-    readonly authoringTranche: $SingleLinkAccessor<CharterTranche>;
-    readonly oracleRecords: OracleRecord.ObjectSet;
+    readonly verifyingTranche: $SingleLinkAccessor<CharterTranche>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationSeconds'
+     */
+    readonly durationSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -64,21 +79,39 @@ export namespace BuildVerification {
     /**
      *   property status: active
      *
-     *   display name: 'JvmFreePassed'
+     *   display name: 'IsJvmFree'
      */
-    readonly jvmFreePassed: $PropType['boolean'] | undefined;
+    readonly isJvmFree: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KotobaCheckPassed'
+     *   display name: 'IsPassed'
      */
-    readonly kotobaCheckPassed: $PropType['boolean'] | undefined;
+    readonly isPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KotobaCompilePassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kotobaCompilePassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputDigest'
+     */
+    readonly outputDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Toolchain'
+     */
+    readonly toolchain: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +172,7 @@ export interface BuildVerification extends $ObjectTypeDefinition {
     strictProps: BuildVerification.StrictProps;
     requiredProps: 'verificationId';
     apiName: 'BuildVerification';
-    description: 'A record of build and acceptance verification for a tranche, covering kotoba and jvm-free toolchain checks.';
+    description: 'A record of a build verification run, capturing JVM-free compliance and kotoba toolchain results.';
     displayName: 'Build Verification';
     icon: {
       type: 'blueprint';
@@ -148,14 +181,13 @@ export interface BuildVerification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoringTranche: $ObjectMetadata.Link<CharterTranche, false>;
-      oracleRecords: $ObjectMetadata.Link<OracleRecord, true>;
+      verifyingTranche: $ObjectMetadata.Link<CharterTranche, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'verificationId';
@@ -164,9 +196,21 @@ export interface BuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationSeconds'
+       */
+      durationSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,21 +232,39 @@ export interface BuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JvmFreePassed'
+       *   display name: 'IsJvmFree'
        */
-      jvmFreePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isJvmFree: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KotobaCheckPassed'
+       *   display name: 'IsPassed'
        */
-      kotobaCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KotobaCompilePassed'
+       *   display name: 'OntologyVerificationState'
        */
-      kotobaCompilePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputDigest'
+       */
+      outputDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Toolchain'
+       */
+      toolchain: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

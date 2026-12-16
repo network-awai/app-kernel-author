@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CharterTranche } from './CharterTranche.js';
 import type { DispositionRecord } from './DispositionRecord.js';
-import type { CharterRule } from './CharterRule.js';
+import type { OracleRecord } from './OracleRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +19,49 @@ import type {
 
 export namespace KernelComponent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'componentId'
+    | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isMigrated'
+    | 'lastVerifiedAt'
     | 'layer'
-    | 'publicSurfaceCount'
-    | 'ruleId'
+    | 'migrationProgress'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceLanguage'
     | 'trancheId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authoringTranche: $SingleLinkAccessor<CharterTranche>;
+    readonly containingTranche: $SingleLinkAccessor<CharterTranche>;
     readonly dispositionRecords: DispositionRecord.ObjectSet;
-    readonly governingRule: $SingleLinkAccessor<CharterRule>;
+    readonly oracleRecords: OracleRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ComponentId'
      */
     readonly componentId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComponentName'
+     */
+    readonly componentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +95,33 @@ export namespace KernelComponent {
     /**
      *   property status: active
      *
+     *   display name: 'LastVerifiedAt'
+     */
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Layer'
      */
     readonly layer: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicSurfaceCount'
+     *   display name: 'MigrationProgress'
      */
-    readonly publicSurfaceCount: $PropType['integer'] | undefined;
+    readonly migrationProgress: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +176,7 @@ export interface KernelComponent extends $ObjectTypeDefinition {
     strictProps: KernelComponent.StrictProps;
     requiredProps: 'componentId';
     apiName: 'KernelComponent';
-    description: 'A kernel component that exists in either the decision layer (Kotoba/CLJK) or the mechanism layer (C/asm), tracked for migration status.';
+    description: 'A kernel component (decision or mechanism layer) tracked in the charter, with its layer classification and migration state.';
     displayName: 'Kernel Component';
     icon: {
       type: 'blueprint';
@@ -157,15 +185,15 @@ export interface KernelComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authoringTranche: $ObjectMetadata.Link<CharterTranche, false>;
+      containingTranche: $ObjectMetadata.Link<CharterTranche, false>;
       dispositionRecords: $ObjectMetadata.Link<DispositionRecord, true>;
-      governingRule: $ObjectMetadata.Link<CharterRule, false>;
+      oracleRecords: $ObjectMetadata.Link<OracleRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'componentId';
@@ -174,9 +202,21 @@ export interface KernelComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ComponentId'
        */
       componentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComponentName'
+       */
+      componentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +250,33 @@ export interface KernelComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastVerifiedAt'
+       */
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Layer'
        */
       layer: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicSurfaceCount'
+       *   display name: 'MigrationProgress'
        */
-      publicSurfaceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      migrationProgress: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'OntologyVerificationState'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

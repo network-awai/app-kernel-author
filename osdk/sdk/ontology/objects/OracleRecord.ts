@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BuildVerification } from './BuildVerification.js';
+import type { KernelComponent } from './KernelComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,46 @@ import type {
 
 export namespace OracleRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'componentId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcceptance'
+    | 'isRegistered'
+    | 'ontologyVerificationState'
     | 'oracleId'
-    | 'oracleType'
-    | 'parityScore'
+    | 'oracleName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'runtime'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'verificationId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly buildVerification: $SingleLinkAccessor<BuildVerification>;
+    readonly coveringComponent: $SingleLinkAccessor<KernelComponent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComponentId'
+     */
+    readonly componentId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -61,9 +84,15 @@ export namespace OracleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcceptance'
+     *   display name: 'IsRegistered'
      */
-    readonly isAcceptance: $PropType['boolean'] | undefined;
+    readonly isRegistered: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +102,27 @@ export namespace OracleRecord {
     /**
      *   property status: active
      *
-     *   display name: 'OracleType'
+     *   display name: 'OracleName'
      */
-    readonly oracleType: $PropType['string'] | undefined;
+    readonly oracleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParityScore'
+     *   display name: 'RegisteredAt'
      */
-    readonly parityScore: $PropType['double'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Runtime'
+     */
+    readonly runtime: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +135,6 @@ export namespace OracleRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerificationId'
-     */
-    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +165,7 @@ export interface OracleRecord extends $ObjectTypeDefinition {
     strictProps: OracleRecord.StrictProps;
     requiredProps: 'oracleId';
     apiName: 'OracleRecord';
-    description: 'An oracle used to verify parity between decision-layer and mechanism-layer implementations.';
+    description: 'An oracle registration for validating kernel component behavior via .cljc oracle files using nbb/CLJS/nati runtimes.';
     displayName: 'Oracle Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +174,36 @@ export interface OracleRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buildVerification: $ObjectMetadata.Link<BuildVerification, false>;
+      coveringComponent: $ObjectMetadata.Link<KernelComponent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'oracleId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComponentId'
+       */
+      componentId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,9 +231,15 @@ export interface OracleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcceptance'
+       *   display name: 'IsRegistered'
        */
-      isAcceptance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +249,27 @@ export interface OracleRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OracleType'
+       *   display name: 'OracleName'
        */
-      oracleType: $PropertyDef<'string', 'nullable', 'single'>;
+      oracleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParityScore'
+       *   display name: 'RegisteredAt'
        */
-      parityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Runtime'
+       */
+      runtime: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +282,6 @@ export interface OracleRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerificationId'
-       */
-      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.OracleRecord';
     status: 'ACTIVE';

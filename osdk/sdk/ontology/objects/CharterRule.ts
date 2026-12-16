@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KernelComponent } from './KernelComponent.js';
+import type { CharterTranche } from './CharterTranche.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +17,39 @@ import type {
 
 export namespace CharterRule {
   export type PropertyKeys =
-    | 'appliesToLayer'
+    | 'adrReference'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isEnforced'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'ruleId'
     | 'ruleText'
+    | 'severity'
+    | 'trancheId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedComponents: KernelComponent.ObjectSet;
+    readonly enforcingTranche: $SingleLinkAccessor<CharterTranche>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppliesToLayer'
+     *   display name: 'AdrReference'
      */
-    readonly appliesToLayer: $PropType['string'] | undefined;
+    readonly adrReference: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,6 +83,18 @@ export namespace CharterRule {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RuleId'
      */
     readonly ruleId: $PropType['string'];
@@ -81,6 +104,18 @@ export namespace CharterRule {
      *   display name: 'RuleText'
      */
     readonly ruleText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TrancheId'
+     */
+    readonly trancheId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +158,7 @@ export interface CharterRule extends $ObjectTypeDefinition {
     strictProps: CharterRule.StrictProps;
     requiredProps: 'ruleId';
     apiName: 'CharterRule';
-    description: 'A rule defined in the kernel charter governing what may or may not be written in a given layer.';
+    description: 'An individual rule or constraint within the authoring charter, such as the JVM-free build requirement or the no-new-admission-path rule.';
     displayName: 'Charter Rule';
     icon: {
       type: 'blueprint';
@@ -132,13 +167,13 @@ export interface CharterRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedComponents: $ObjectMetadata.Link<KernelComponent, true>;
+      enforcingTranche: $ObjectMetadata.Link<CharterTranche, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'ruleId';
@@ -147,9 +182,15 @@ export interface CharterRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppliesToLayer'
+       *   display name: 'AdrReference'
        */
-      appliesToLayer: $PropertyDef<'string', 'nullable', 'single'>;
+      adrReference: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +224,18 @@ export interface CharterRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RuleId'
        */
       ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -192,6 +245,18 @@ export interface CharterRule extends $ObjectTypeDefinition {
        *   display name: 'RuleText'
        */
       ruleText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TrancheId'
+       */
+      trancheId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

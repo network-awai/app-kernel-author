@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runBuildVerification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    durationSeconds: {
+      displayName: 'DurationSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,23 +47,41 @@ export namespace runBuildVerification {
       nullable: false;
       type: 'string';
     };
-    jvmFreePassed: {
-      displayName: 'JvmFreePassed';
+    isJvmFree: {
+      displayName: 'IsJvmFree';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    kotobaCheckPassed: {
-      displayName: 'KotobaCheckPassed';
+    isPassed: {
+      displayName: 'IsPassed';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    kotobaCompilePassed: {
-      displayName: 'KotobaCompilePassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outputDigest: {
+      displayName: 'OutputDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    toolchain: {
+      displayName: 'Toolchain';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     trancheId: {
       displayName: 'TrancheId';
@@ -86,10 +116,14 @@ export namespace runBuildVerification {
   };
 
   /**
-   * Execute kotoba check/compile and amu --jvm-free verification for a tranche.
+   * Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly durationSeconds?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,11 +131,17 @@ export namespace runBuildVerification {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jvmFreePassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isJvmFree: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly kotobaCheckPassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPassed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly kotobaCompilePassed: ActionParam.PrimitiveType<'boolean'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly outputDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly toolchain: ActionParam.PrimitiveType<'string'>;
 
     readonly trancheId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -117,7 +157,7 @@ export namespace runBuildVerification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute kotoba check/compile and amu --jvm-free verification for a tranche.
+     * Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runBuildVerification.Params,
@@ -132,19 +172,24 @@ export namespace runBuildVerification {
 }
 
 /**
- * Execute kotoba check/compile and amu --jvm-free verification for a tranche.
+ * Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} jvmFreePassed
- * @param {ActionParam.PrimitiveType<"boolean">} kotobaCheckPassed
- * @param {ActionParam.PrimitiveType<"boolean">} kotobaCompilePassed
+ * @param {ActionParam.PrimitiveType<"boolean">} isJvmFree
+ * @param {ActionParam.PrimitiveType<"boolean">} isPassed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [outputDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} toolchain
  * @param {ActionParam.PrimitiveType<"string">} [trancheId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +199,7 @@ export namespace runBuildVerification {
 export interface runBuildVerification extends ActionDefinition<runBuildVerification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runBuildVerification';
-    description: 'Execute kotoba check/compile and amu --jvm-free verification for a tranche.';
+    description: 'Executes a build verification (kotoba check/compile/rad-build or amu --jvm-free) and records the result.';
     displayName: 'Run Build Verification';
     modifiedEntities: {
       BuildVerification: {

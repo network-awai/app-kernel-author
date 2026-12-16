@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordDisposition {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    category: {
-      displayName: 'Category';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     componentId: {
@@ -31,6 +31,12 @@ export namespace recordDisposition {
     };
     dispositionId: {
       displayName: 'DispositionId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    dispositionType: {
+      displayName: 'DispositionType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +65,29 @@ export namespace recordDisposition {
       nullable: false;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     rationale: {
       displayName: 'Rationale';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolvedAt: {
+      displayName: 'ResolvedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +104,18 @@ export namespace recordDisposition {
   };
 
   /**
-   * Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.
+   * Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.
    */
   export interface Params {
-    readonly category: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly dispositionId: ActionParam.PrimitiveType<'string'>;
+
+    readonly dispositionType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +125,13 @@ export namespace recordDisposition {
 
     readonly isResolved: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly rationale: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace recordDisposition {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.
+     * Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordDisposition.Params,
@@ -124,28 +156,32 @@ export namespace recordDisposition {
 }
 
 /**
- * Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.
+ * Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} category
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [componentId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} dispositionId
+ * @param {ActionParam.PrimitiveType<"string">} dispositionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isResolved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rationale
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [resolvedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordDisposition extends ActionDefinition<recordDisposition.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordDisposition';
-    description: 'Record a formal disposition explaining why a kernel component cannot be migrated to the decision layer.';
+    description: 'Records a disposition classification for a kernel component that cannot be migrated, requiring a dispositionType and rationale.';
     displayName: 'Record Disposition';
     modifiedEntities: {
       DispositionRecord: {

@@ -17,29 +17,33 @@ import type {
 
 export namespace DispositionRecord {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
     | 'componentId'
     | 'createdAt'
     | 'dispositionId'
+    | 'dispositionType'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
+    | 'ontologyVerificationState'
     | 'rationale'
+    | 'repositoryAnchorId'
+    | 'resolvedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly kernelComponent: $SingleLinkAccessor<KernelComponent>;
+    readonly subjectComponent: $SingleLinkAccessor<KernelComponent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +62,12 @@ export namespace DispositionRecord {
      *   display name: 'DispositionId'
      */
     readonly dispositionId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'DispositionType'
+     */
+    readonly dispositionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +95,27 @@ export namespace DispositionRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolvedAt'
+     */
+    readonly resolvedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface DispositionRecord extends $ObjectTypeDefinition {
     strictProps: DispositionRecord.StrictProps;
     requiredProps: 'dispositionId';
     apiName: 'DispositionRecord';
-    description: 'A formal record of why a kernel component cannot yet be migrated to the decision layer, classified per the charter rules.';
+    description: 'A classification record explaining why a kernel component cannot be migrated, per the authoring procedure step 1.';
     displayName: 'Disposition Record';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface DispositionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      kernelComponent: $ObjectMetadata.Link<KernelComponent, false>;
+      subjectComponent: $ObjectMetadata.Link<KernelComponent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'dispositionId';
@@ -154,9 +182,9 @@ export interface DispositionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +203,12 @@ export interface DispositionRecord extends $ObjectTypeDefinition {
        *   display name: 'DispositionId'
        */
       dispositionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DispositionType'
+       */
+      dispositionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +236,27 @@ export interface DispositionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolvedAt'
+       */
+      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
